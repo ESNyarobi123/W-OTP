@@ -1,0 +1,23 @@
+{
+  "name": "w-otp",
+  "version": "1.0.0",
+  "description": "WhatsApp OTP sender using Baileys - receives user phone & OTP via API, sends via WhatsApp",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "otp",
+    "baileys"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
