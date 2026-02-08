@@ -67,23 +67,27 @@ async function connectWhatsApp() {
     const { connection, lastDisconnect, qr } = update;
 
     if (qr && showQR) {
-      console.log('\n========== SCAN QR NA WHATSAPP ==========\n');
+      console.log('\n[W-OTP] ========== QR CODE ==========');
+      console.log('[W-OTP] Scan QR na WhatsApp yako: Settings → Linked Devices → Link a Device');
       qrcode.generate(qr, { small: true });
-      console.log('\n========== SCAN QR HApo JUU ==========\n');
+      console.log('[W-OTP] ========== SCAN QR HApo JUU ==========\n');
     }
 
     if (connection === 'close') {
       const statusCode = lastDisconnect?.error?.output?.statusCode;
       isConnected = false;
+      console.log('[W-OTP] Connection closed. Status:', statusCode);
       if (statusCode !== DisconnectReason.loggedOut) {
-        console.log('Connection closed. Reconnecting in 5 sec...');
+        console.log('[W-OTP] Reconnecting in 5 sec...');
         setTimeout(connectWhatsApp, 5000);
       } else {
-        console.log('Logged out. Scan QR again to reconnect.');
+        console.log('[W-OTP] Logged out. Scan QR again to reconnect.');
       }
     } else if (connection === 'open') {
       isConnected = true;
-      console.log('WhatsApp connected successfully! Ready to send OTP.\n');
+      console.log('\n[W-OTP] ========== QR SCAN SUCCESSFUL ==========');
+      console.log('[W-OTP] WhatsApp connected! Ready to send OTP.');
+      console.log('[W-OTP] ==========================================\n');
     }
   });
 
@@ -175,9 +179,10 @@ async function main() {
   await connectWhatsApp();
 
   app.listen(PORT, () => {
-    console.log(`\nW-OTP server inaendesha kwenye http://localhost:${PORT}`);
-    console.log('Wakify inaitumia automatic: inatuma phone + OTP kutoka register/resend/forgot-password');
-    console.log('Endpoint: POST /send-otp  (Wakify inacall hii bila kubonyeza manual)\n');
+    console.log('\n[W-OTP] ========== SERVER STARTED ==========');
+    console.log(`[W-OTP] URL: http://localhost:${PORT}`);
+    console.log('[W-OTP] Endpoint: POST /send-otp');
+    console.log('[W-OTP] Waiting for QR scan...\n');
   });
 }
 
